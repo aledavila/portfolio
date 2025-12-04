@@ -6,9 +6,12 @@ function DarkModeToggle() {
   const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
-    setIsDark(localStorage.getItem('theme') === 'dark')
-  }, [])
-
+    const savedTheme = localStorage.getItem("theme");
+    const isBrowserPrefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDarkMode = savedTheme === "dark" || (!savedTheme && isBrowserPrefersDarkTheme);
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    setIsDark(isDarkMode);
+  }, []);
   const toggleTheme = () => {
     const newTheme = isDark ? 'light' : 'dark'
     localStorage.setItem('theme', newTheme)
